@@ -27,7 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ISSUE_NUMBER: ${{ github.event.issue.number }}
-      AGENT_MODEL: ${{ vars.AGENT_INVESTIGATE_MODEL || 'claude-sonnet-5-5' }}
+      AGENT_MODEL: ${{ vars.AGENT_INVESTIGATE_MODEL || 'claude-sonnet-5-6' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,7 +53,7 @@ jobs:
           sudo apt-get install -y -qq bubblewrap socat
           sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          npm install -g @anthropic-ai/claude-code@2.1.316
+          npm install -g @anthropic-ai/claude-code@2.1.354
       # Sandboxed commands can read other processes' environments here, so the key
       # stays out of every environment and is read only by Claude Code itself.
       - name: Store the API key

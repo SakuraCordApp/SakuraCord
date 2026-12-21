@@ -66,7 +66,7 @@ jobs:
         run: |
           node .agent-control/.github/agents/issue-context.mjs .agent-control/.github/agents/fix.md "$RUNNER_TEMP/prompt.md"
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@2.1.316
+        run: npm install -g @anthropic-ai/claude-code@2.1.354
       # SwiftPM cannot start its own sandbox inside the agent's sandbox.
       - name: Add sandbox-compatible swift
         run: |
@@ -87,7 +87,7 @@ jobs:
         env:
           GH_TOKEN: ""
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MODEL: ${{ vars.AGENT_FIX_MODEL || 'claude-sonnet-5-5' }}
+          MODEL: ${{ vars.AGENT_FIX_MODEL || 'claude-sonnet-5-6' }}
           EFFORT: ${{ vars.AGENT_FIX_EFFORT || 'high' }}
         run: |
           settings=$(jq -n --arg git "$GITHUB_WORKSPACE/.git" --arg temp "$(getconf DARWIN_USER_TEMP_DIR)" --arg cache "$(getconf DARWIN_USER_CACHE_DIR)" '{sandbox: {
