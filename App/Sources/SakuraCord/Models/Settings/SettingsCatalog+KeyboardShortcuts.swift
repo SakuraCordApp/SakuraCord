@@ -25,5 +25,11 @@ nonisolated extension SettingsCatalog {
             help: "Restore every shortcut to SakuraCord's defaults.",
             keywords: ["defaults", "restore", "clear shortcuts"]
         ),
+        control(
+            .globalHotkeysEnabled, page: .keyboardShortcuts,
+            section: .shortcutLocalData, label: "Enable Global Hotkeys",
+            help: "Allow keyboard shortcuts to work even when SakuraCord is not the focused app. Requires Accessibility permissions.",
+            keywords: ["system-wide", "background", "accessibility", "hotkeys"]
+        ),
     ]
 }

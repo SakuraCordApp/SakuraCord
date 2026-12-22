@@ -172,6 +172,7 @@ final class KeyboardShortcutSettingsStore {
             .string(shortcut?.storageValue ?? ""),
             for: action.controlID
         )
+        NotificationCenter.default.post(name: .sakuracordKeyboardShortcutsChanged, object: nil)
         return .valid
     }
 

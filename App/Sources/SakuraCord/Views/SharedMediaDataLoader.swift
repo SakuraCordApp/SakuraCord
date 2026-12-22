@@ -4,8 +4,8 @@ import MediaPipeline
 import SakuraCordModels
 
 nonisolated enum SharedMediaDataMemoryPolicy {
-    static let remoteBytes = 24 * 1_024 * 1_024
-    static let localBytes = 32 * 1_024 * 1_024
+    static let remoteBytes = 12 * 1_024 * 1_024
+    static let localBytes = 16 * 1_024 * 1_024
 }
 
 nonisolated struct SharedMediaDownloadedFile: Sendable {
@@ -106,9 +106,9 @@ actor SharedMediaDataLoader {
         remoteFetch = Self.download
         remoteDownload = Self.downloadToTemporaryFile
         localFileCache.totalCostLimit = SharedMediaDataMemoryPolicy.localBytes
-        localFileCache.countLimit = 256
+        localFileCache.countLimit = 128
         remoteDataCache.totalCostLimit = SharedMediaDataMemoryPolicy.remoteBytes
-        remoteDataCache.countLimit = 128
+        remoteDataCache.countLimit = 64
     }
 
     init(
@@ -118,9 +118,9 @@ actor SharedMediaDataLoader {
         self.remoteFetch = remoteFetch
         remoteDownload = Self.downloadToTemporaryFile
         localFileCache.totalCostLimit = SharedMediaDataMemoryPolicy.localBytes
-        localFileCache.countLimit = 256
+        localFileCache.countLimit = 128
         remoteDataCache.totalCostLimit = SharedMediaDataMemoryPolicy.remoteBytes
-        remoteDataCache.countLimit = 128
+        remoteDataCache.countLimit = 64
     }
 
     init(
@@ -131,9 +131,9 @@ actor SharedMediaDataLoader {
         self.remoteFetch = remoteFetch
         self.remoteDownload = remoteDownload
         localFileCache.totalCostLimit = SharedMediaDataMemoryPolicy.localBytes
-        localFileCache.countLimit = 256
+        localFileCache.countLimit = 128
         remoteDataCache.totalCostLimit = SharedMediaDataMemoryPolicy.remoteBytes
-        remoteDataCache.countLimit = 128
+        remoteDataCache.countLimit = 64
     }
 
     func data(

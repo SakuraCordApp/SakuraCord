@@ -297,6 +297,7 @@ nonisolated extension SettingsControlID {
     static let accessibilityAnnounceNewMessages = Self(rawValue: "accessibility.announce-new-messages")
     static let accessibilityReset = Self(rawValue: "accessibility.reset")
     static let shortcutReset = Self(rawValue: "keyboard-shortcuts.reset")
+    static let globalHotkeysEnabled = Self(rawValue: "keyboard-shortcuts.global-hotkeys-enabled")
     static let removeMediaMetadata = Self(rawValue: "privacy.remove-media-metadata")
     static let anonymiseFileNames = Self(rawValue: "privacy.anonymise-file-names")
     static let privacyTypingIndicators = Self(rawValue: "privacy.typing-indicators")

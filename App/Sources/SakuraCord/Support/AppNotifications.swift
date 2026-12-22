@@ -17,4 +17,7 @@ extension Notification.Name {
     static let sakuracordMessageRowsDidChange = Notification.Name(
         "dev.sakuracord.message-rows-did-change"
     )
+    static let sakuracordKeyboardShortcutsChanged = Notification.Name(
+        "dev.sakuracord.keyboard-shortcuts-changed"
+    )
 }

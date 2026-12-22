@@ -807,7 +807,14 @@ nonisolated struct SettingsPreferenceRegistry: Sendable {
             key: "settings.shortcuts.\(action.rawValue)",
             defaultValue: .string(action.defaultShortcut?.storageValue ?? "")
         )
-    })
+    } + [
+        SettingsPreferenceRegistration(
+            id: .globalHotkeysEnabled,
+            page: .keyboardShortcuts,
+            key: "settings.shortcuts.global-hotkeys-enabled",
+            defaultValue: .bool(false)
+        ),
+    ])
 
     init(registrations: [SettingsPreferenceRegistration]) {
         let ids = registrations.map(\.id)

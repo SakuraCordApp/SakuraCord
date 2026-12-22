@@ -499,9 +499,7 @@ extension AppModel {
         voiceParticipants = []
         isLocallySpeaking = false
         voiceVideoFrames = [:]
-        if notifyDiscord, let ownUserID = snapshot?.currentUser.id {
-            voiceStates[ownUserID] = nil
-        }
+        clearVoiceStatesWhenLeaving(channel: channel, notifyDiscord: notifyDiscord)
         voiceEncryptionVersion = nil
         voiceLatencyMilliseconds = nil
         voiceSessionState = .idle
@@ -510,6 +508,17 @@ extension AppModel {
         reconcilePrivateCallSounds()
         if hadActiveVoice {
             playCallFeedback(.disconnect)
+        }
+    }
+
+    private func clearVoiceStatesWhenLeaving(channel: Channel?, notifyDiscord: Bool) {
+        guard notifyDiscord else { return }
+        if let channelID = channel?.id {
+            for (userID, state) in voiceStates where state.channelID == channelID {
+                voiceStates[userID] = nil
+            }
+        } else if let ownUserID = snapshot?.currentUser.id {
+            voiceStates[ownUserID] = nil
         }
     }
 
